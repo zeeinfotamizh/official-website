@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zee Info Tamizh</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  color:white;
+  background: linear-gradient(-45deg,#050b14,#071a24,#0b2230,#050b14);
+  background-size:400% 400%;
+  animation:bgMove 10s infinite alternate;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  100%{background-position:100% 50%}
+}
+
+header{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:15px;
+  background:#071a24;
+  border-bottom:2px solid #ff7a18;
+}
+
+header img{
+  width:50px;
+  height:50px;
+  border-radius:10px;
+}
+
+header h1{
+  font-size:20px;
+  color:#00d4c7;
+}
+
+.container{padding:20px;}
+
+.intro{
+  background:#0b2230;
+  padding:15px;
+  border-radius:10px;
+  margin-bottom:15px;
+  border-left:4px solid #00d4c7;
+  line-height:1.6;
+}
+
+.card{
+  background:#0b2230;
+  padding:15px;
+  margin:10px 0;
+  border-left:4px solid #ff7a18;
+  border-radius:10px;
+}
+
+.card img{
+  width:100%;
+  border-radius:10px;
+  margin-top:10px;
+}
+
+.date{
+  font-size:12px;
+  color:#aaa;
+}
+
+button,input,textarea{
+  width:100%;
+  padding:10px;
+  margin:5px 0;
+  border:none;
+  border-radius:6px;
+}
+
+button{
+  background:#ff7a18;
+  color:white;
+  font-weight:bold;
+}
+
+.hidden{display:none;}
+
+.join{
+  display:inline-block;
+  background:#25D366;
+  padding:10px 15px;
+  color:white;
+  text-decoration:none;
+  border-radius:8px;
+  font-weight:bold;
+}
+
+/* preview */
+#preview{
+  width:100%;
+  margin-top:10px;
+  border-radius:10px;
+  display:none;
+}
+#removeBtn{
+  background:red;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="https://i.postimg.cc/155RJS2H/Adobe-Express-file.png">
+  <h1>Zee Info Tamizh</h1>
+</header>
+
+<div class="container">
+
+<!-- INTRO -->
+<div class="intro">
+✨ Zee Info Tamizh-க்கு வரவேற்கிறோம்! 🧠🤍✨<br>
+உங்களை ஆச்சரியப்படுத்தும் தகவல்கள் ⚡<br>
+முக்கியமான செய்திகள் 📰<br>
+சிந்திக்க வைக்கும் எண்ணங்கள் 💭<br>
+அனைத்தும் ஒரே இடத்தில்!!!
+</div>
+
+<a class="join" href="https://chat.whatsapp.com/JLgXTGVw5YpL07BS1x5shA" target="_blank">
+Join WhatsApp
+</a>
+
+<h2>Latest Info</h2>
+<div id="newsArea"></div>
+
+<!-- LOGIN SYSTEM -->
+<div id="emailBox">
+  <h3>Sign In</h3>
+  <input id="email" placeholder="Enter Email">
+  <button onclick="checkEmail()">Next</button>
+</div>
+
+<div id="nameBox" class="hidden">
+  <h3>Enter Name</h3>
+  <input id="name">
+  <button onclick="enterUser()">Enter</button>
+</div>
+
+<div id="adminBox" class="hidden">
+  <h3>Admin Password</h3>
+  <input id="adminPass" type="password">
+  <button onclick="checkAdmin()">Login</button>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel" class="hidden">
+  <h3>Post Info</h3>
+
+  <input type="date" id="dateInput">
+  <input id="title" placeholder="Title">
+
+  <input type="file" id="imageInput" accept="image/*" onchange="previewImage(event)">
+  <img id="preview">
+  <button id="removeBtn" onclick="removeImage()">Remove Image</button>
+
+  <textarea id="content" placeholder="Content"></textarea>
+
+  <button onclick="postNews()">Publish</button>
+</div>
+
+</div>
+
+<script>
+
+const ADMIN_EMAIL="zahrafathimathuz876@gmail.com";
+const ADMIN_PASSWORD="ZeE05ZaH#25";
+
+let selectedFile=null;
+
+/* STEP 1: EMAIL CHECK */
+function checkEmail(){
+  let email=document.getElementById("email").value;
+
+  document.getElementById("emailBox").classList.add("hidden");
+
+  if(email===ADMIN_EMAIL){
+    document.getElementById("adminBox").classList.remove("hidden");
+  }else{
+    document.getElementById("nameBox").classList.remove("hidden");
+  }
+}
+
+/* NORMAL USER */
+function enterUser(){
+  document.getElementById("nameBox").classList.add("hidden");
+}
+
+/* ADMIN LOGIN */
+function checkAdmin(){
+  let pass=document.getElementById("adminPass").value;
+
+  if(pass===ADMIN_PASSWORD){
+    document.getElementById("adminBox").classList.add("hidden");
+    document.getElementById("adminPanel").classList.remove("hidden");
+    alert("Admin Access Granted");
+  }else{
+    alert("Wrong Password!");
+  }
+}
+
+/* IMAGE PREVIEW */
+function previewImage(event){
+  selectedFile=event.target.files[0];
+  let img=document.getElementById("preview");
+  let btn=document.getElementById("removeBtn");
+
+  let reader=new FileReader();
+  reader.onload=function(e){
+    img.src=e.target.result;
+    img.style.display="block";
+    btn.style.display="block";
+  }
+  reader.readAsDataURL(selectedFile);
+}
+
+/* REMOVE IMAGE */
+function removeImage(){
+  selectedFile=null;
+  document.getElementById("imageInput").value="";
+  document.getElementById("preview").style.display="none";
+  document.getElementById("removeBtn").style.display="none";
+}
+
+/* NEWS */
+let posts=JSON.parse(localStorage.getItem("posts"))||[];
+
+function render(){
+  let html="";
+
+  posts.forEach(p=>{
+    html+=`
+      <div class='card'>
+        <div class="date">📅 ${p.date}</div>
+        <h3>${p.title}</h3>
+        <p>${p.content}</p>
+        ${p.image?`<img src="${p.image}">`:""}
+      </div>
+    `;
+  });
+
+  document.getElementById("newsArea").innerHTML=html;
+}
+
+function postNews(){
+  let date=document.getElementById("dateInput").value;
+  let title=document.getElementById("title").value;
+  let content=document.getElementById("content").value;
+
+  if(selectedFile){
+    let reader=new FileReader();
+    reader.onload=function(e){
+      save(date,title,content,e.target.result);
+    }
+    reader.readAsDataURL(selectedFile);
+  }else{
+    save(date,title,content,null);
+  }
+}
+
+function save(date,title,content,image){
+  posts.unshift({date,title,content,image});
+  localStorage.setItem("posts",JSON.stringify(posts));
+  render();
+
+  alert("Published!");
+}
+
+render();
+
+</script>
+
+</body>
+</html>
